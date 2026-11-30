@@ -9,6 +9,7 @@
 - [Two-flag fusion and resource accounting](science/streaming-decoder.md)
 - [Early collective and adaptive single-flag benchmarks](science/early-readout.md)
 - [Final storage noise and phase propagation through fusions](science/noise.md)
+- [Mixed incoming flags and exact memory cost](science/mixed-flags.md)
 - [Binary linear syndromes and dimension converse](science/linear-syndromes.md)
 - [Exact erasure recovery and persistent flag memory](science/erasure-flag-memory.md)
 - [Prior work](references/RELATED_WORK.md)
@@ -19,4 +20,4 @@
 - [30 milestones](learning/MILESTONES.md)
 - [Verification commands and expected outputs](verification/README.md)
 
-Preserve the timing of the syndrome, the pure flagged Pauli model and the distinction between a fixed-prior comparison and the all-prior memory converse. The adaptive single-flag exponent has a different scope from the finite bound against arbitrary early joint POVMs. Noise statements specify their channel and point of occurrence.
+Preserve the timing of the syndrome, the pure flagged Pauli model and the distinction between a fixed-prior comparison and the all-prior memory converse. The adaptive single-flag exponent has a different scope from the finite bound against arbitrary early joint POVMs. The mixed-flag converse fixes a prior and compares arbitrary early instruments with the waiting optimum for the same noisy inputs. Noise statements specify their channel and point of occurrence.

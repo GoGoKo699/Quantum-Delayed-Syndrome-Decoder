@@ -1,6 +1,6 @@
 # Project understanding map
 
-This route contains **30 milestones**. The first 11 build the task and its mathematical vocabulary, starting with one physical error and ending with the timed decoding problem. The next 19 develop the fusion operation, compare it with early readout, then extend the model to imperfect storage and more general syndromes. This allocation reflects where the project needs its own arguments.
+This route contains **30 milestones**. The first 11 build the task and its mathematical vocabulary, starting with one physical error and ending with the timed decoding problem. The next 19 develop the fusion operation, compare it with early readout, then extend the model to imperfect flags, imperfect storage and more general syndromes. This allocation reflects where the project needs its own arguments.
 
 The single educational anchor is John Watrous's *The Theory of Quantum Information*. The [Watrous bridge](WATROUS_BRIDGE.md) links specific sections, translates the notation and works through a complete two-flag example. The linked scientific account gives the exact claims and proofs.
 
@@ -11,7 +11,7 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 | Background and preliminaries | [M09](#m09-the-optimal-binary-readout)–[M11](#m11-the-matched-decoding-problem) | From conditional discrimination to matched timing and memory budgets |
 | Narrative and innovation | [M12](#m12-split-the-input-amplitudes-by-parity)–[M19](#m19-match-the-full-record-optimum) | The branch operator, streaming invariant and exact risk |
 | Narrative and innovation | [M20](#m20-one-parent-measurement)–[M25](#m25-compare-reliability-rates-under-local-readout) | Finite comparison, balanced-prior case and per-flag rate |
-| Narrative and innovation | [M26](#m26-a-phase-flip-in-storage)–[M30](#m30-the-complete-decoding-story) | Perturbations, linear syndromes and the complete scope |
+| Narrative and innovation | [M26](#m26-a-phase-flip-in-storage)–[M30](#m30-the-complete-decoding-story) | Storage and input noise, linear syndromes and the complete scope |
 
 ## Phase I. Background and preliminaries
 
@@ -333,13 +333,13 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 
 **Central question.** How can an ideal strict gap give a quantitative test for an imperfect decoder?
 
-**Understanding target.** Relate circuit or state perturbations to changes in guessing risk using trace distance. Track whether an error bound applies to the stored qubit or to the entire branch-and-index instrument. Compare the resulting risk budget with a certified ideal gap against the matched early receiver. Distinguish a final phase flip from one that an intervening fusion can discard when it refreshes the phase index.
+**Understanding target.** Relate circuit or state perturbations to changes in guessing risk using trace distance. Track whether an error bound applies to the stored qubit or to the entire branch-and-index instrument. Compare the resulting risk budget with a certified ideal gap against the matched early receiver. Distinguish a final phase flip from one that an intervening fusion can discard when it refreshes the phase index. In the three-site mixed example, track how an input phase flip on the selected site reaches the accumulator. Explain why the full-record optimum still changes with the quality of all three flags.
 
 **Prerequisites.** [M17](#m17-iterate-the-overlap-product), [M23](#m23-four-flags-give-a-strict-memory-advantage), [M26](#m26-a-phase-flip-in-storage).
 
-**Conceptual connection.** A robustness statement requires quantitative control of the operations in the proposed experiment as well as a positive ideal separation.
+**Conceptual connection.** A robustness statement requires quantitative control of the operations in the proposed experiment. The one-qubit decoder remains close to the waiting optimum under weak incoming phase noise even when attaining that optimum exactly takes more memory.
 
-**Canonical sources.** [Noise analysis](../science/noise.md) · [Early readout comparison](../science/early-readout.md).
+**Canonical sources.** [Noise analysis](../science/noise.md) · [Mixed incoming flags](../science/mixed-flags.md#what-the-one-qubit-circuit-still-buys) · [Early readout comparison](../science/early-readout.md).
 
 ### M28 Replace parity by kernel characters
 
@@ -369,10 +369,10 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 
 **Central question.** When is retained coherence exactly enough, when is it indispensable, and what could change these conclusions?
 
-**Understanding target.** Explain the full chain from stochastic flips and late checks through parity-sector fusion, indexed phase recovery and conditional discrimination. Give the exact finite memory separation and its balanced-prior special case. State the scope of the local rate, the noise comparison and the linear-syndrome extension.
+**Understanding target.** Explain the full chain from stochastic flips and late checks through parity-sector fusion, indexed phase recovery and conditional discrimination. Give the exact finite memory separation and its balanced-prior special case. State the scope of the local rate, the noise comparison and the linear-syndrome extension. For mixed incoming flags, explain how the sign projector of each weighted difference specifies which decisions an exact early instrument must preserve. Use the common commutant to distinguish exact memory from a small allowable increase in error.
 
 **Prerequisites.** [M19](#m19-match-the-full-record-optimum), [M23](#m23-four-flags-give-a-strict-memory-advantage), [M24](#m24-when-balanced-priors-remove-the-gap), [M25](#m25-compare-reliability-rates-under-local-readout), [M27](#m27-add-operating-errors-to-the-benchmark), [M29](#m29-preserve-the-conditional-ensemble).
 
 **Conceptual connection.** Identify whether a new proposal changes the input flag states, the timing, the desired logical decision or the charged implementation resources. The [erasure flag example](../science/erasure-flag-memory.md#compare-the-two-decoding-interfaces) fixes the minimum transmitted flag dimension and asks for exact recovery, then derives a separate cost for memory across the same kind of delay.
 
-**Canonical sources.** [Model](../science/model.md) · [Streaming decoder](../science/streaming-decoder.md) · [Early readout comparison](../science/early-readout.md) · [Noise analysis](../science/noise.md) · [Linear syndromes](../science/linear-syndromes.md).
+**Canonical sources.** [Model](../science/model.md) · [Streaming decoder](../science/streaming-decoder.md) · [Early readout comparison](../science/early-readout.md) · [Noise analysis](../science/noise.md) · [Mixed incoming flags](../science/mixed-flags.md) · [Linear syndromes](../science/linear-syndromes.md).

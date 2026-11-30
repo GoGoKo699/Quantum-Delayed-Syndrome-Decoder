@@ -14,6 +14,7 @@ Watrous supplies the principles of instruments and discrimination. The parity mo
 | M08, M13–M17 | [Chapter 2, §§2.2.1–2.2.2 and 2.3.1–2.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | The Kraus completeness identity certifies that the fusion instrument is a physical channel. A measurement can keep an outcome label and a conditional quantum state. |
 | M07, M09–M10, M18–M24 | [Chapter 3, §3.1.1, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | The weighted state difference defines the optimal binary decision. Its trace norm gives the optimum and its signed eigenspaces specify a measurement. |
 | M25–M27 | [Chapter 3, §§3.2.1 and 3.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | The root fidelity of two pure states is their absolute overlap. Converting a flag to a classical outcome can only increase fidelity. Trace-norm distinguishability bounds the effect of perturbing the stored states. |
+| M27, M30 | [Chapter 3, §3.1.1, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | For mixed incoming flags, the signs of all syndrome-specific weighted differences constrain one early instrument. |
 | M28–M29 | [Chapter 3, §3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | A binary linear syndrome can leave more than two candidates. The task is then discrimination of a finite ensemble, with the posterior priors set by that syndrome. |
 
 ## Translate the notation
@@ -60,6 +61,12 @@ The two-flag operation accepts a flag already compressed from several sites. Eve
 To test whether the qubit is necessary, consider a record that is fully measured before the syndrome. Every possible late rule is a classical postprocessing of a single early measurement. The optimal binary decisions for two selected syndromes in the four-flag instance give a test of whether such a common measurement exists. This test depends on the relative eigenvectors across syndromes and on their priors. [Early readout comparison](../science/early-readout.md)
 
 The [noise analysis](../science/noise.md) changes the retained states and bounds the corresponding change in logical risk. The [binary linear extension](../science/linear-syndromes.md) changes the set of possible patterns after the syndrome. It tracks a character of the kernel of the syndrome map in place of the two even/odd sectors. For a kernel of dimension $`k`$, the resulting instrument uses $`k`$ retained qubits. That width is necessary for exact full-error identification when one instrument has to preserve the optimum for every prior.
+
+## Compare pure and mixed incoming flags
+
+Use [Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) on the three-site mixed model. Write four weighted differences, one per syndrome. For phase-flip probability 1/8, begin with the syndrome of the all-zero word and its complement. The two weights are 27/125 and 8/125. Multiplying the three local density matrices gives an eight-dimensional Hermitian difference with an optimal sign measurement.
+
+An early operation has to serve all four syndrome measurements. If its effect preserves the best decision for each one, it commutes with the four positive projectors. In the finite example only scalar operators commute with all four. A nonzero scalar effect has rank eight, so an early branch that stores at most two qubits cannot realize it. The original fusion stores a single site sign with small added noise and remains an approximate option. Follow [M27](MILESTONES.md#m27-add-operating-errors-to-the-benchmark), [M30](MILESTONES.md#m30-the-complete-decoding-story) and the [mixed-flag proof](../science/mixed-flags.md).
 
 ## Compare with exact correction of hidden replacements
 
