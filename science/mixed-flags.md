@@ -20,7 +20,7 @@ For all sufficiently small positive $`\eta`$, the exact optimum requires dimensi
 
 ```math
 2.5\times10^{-4}\,\eta
-< R_d(\eta)-R_{\mathrm{wait}}(\eta)\le\eta
+\lt R_d(\eta)-R_{\mathrm{wait}}(\eta)\le\eta
 \qquad (d\in\{2,4\}).
 ```
 
