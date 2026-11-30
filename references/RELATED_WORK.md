@@ -20,4 +20,10 @@ Koashi and Imoto characterize operations that preserve a family of states. In [t
 
 Flagged weight optimization uses already classical flag values to improve decoder likelihoods. Soft-information repetition-code experiments also use analog measurement records as classical input. These applications motivate asking whether any information is lost when a flag is first converted to a classical value. The present model isolates that readout question with pure state flags and a delayed, otherwise perfect syndrome. [Takada and Fujii, PRX Quantum 5, 030352 (2024)](https://doi.org/10.1103/PRXQuantum.5.030352) · [Hanisch, Hetényi and Wootton, APS Open Sci. 1, 000019 (2026)](https://doi.org/10.1103/y9fh-4x6n)
 
+Savadatti and coauthors certify finite minimum-error advantages from retaining coherence between QEC readout rounds for a specified ensemble of pulses. Their strict receiver counts the entire persistent register and compares the recovery-decision risk with separate adaptive readout. [Savadatti et al., arXiv:2611.25216 (2026)](https://arxiv.org/abs/2611.25216)
+
+## Exact recovery with monitor-designed flags
+
+Section V of Ballester, Wehner and Winter describes rank-bounded early instruments for perfect prediction with later information. Meng and Ramamoorthy characterize one-way zero-error communication through the confusion graph of a function with side information. The [erasure flag memory result](../science/erasure-flag-memory.md) applies the rank and orthogonality conditions to the correction conflicts of a fixed CSS code. It gives an exact persistent-memory law when the monitor already uses the minimum transmitted flag dimension. [Ballester, Wehner and Winter (2008)](https://arxiv.org/abs/quant-ph/0608014) · [Meng and Ramamoorthy, IEEE Trans. Inf. Theory (2025)](https://doi.org/10.1109/TIT.2025.3594298)
+
 The [bibliography](references.bib) also lists the textbook supporting the [learning route](../learning/WATROUS_BRIDGE.md).

@@ -10,6 +10,10 @@ In a four-site example with independent bit flips of probability $`1/4`$ and fla
 | Can a purely classical record match it? | It cannot attain the ideal optimum in the biased four-flag example. At equal priors a collective early measurement can attain the optimum. |
 | What changes for a binary linear syndrome $`Hx=s`$? | $`k=\dim\ker H`$ coherent qubits preserve every conditional decision. They are necessary for a fixed early instrument that must work for all priors on a syndrome class with a nonconstant decision label. |
 
+## Sister result on exact erasure recovery
+
+In [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression), a monitor designs the flag message and the decoder must recover an unknown logical state exactly. For three blocks of the fixed CSS code, the monitor sends six qubits. The decoder keeps five qubits and a three-symbol classical record while it waits for the syndrome. The [sister result](science/erasure-flag-memory.md) gives the exact storage costs for any number of blocks.
+
 ## Run the streaming decoder
 
 1. **Keep one flag.** Use the first supplied flag as the accumulator and record its site. For each new flag, initialize one auxiliary qubit to zero and apply the [calibrated three-qubit fusion](science/streaming-decoder.md#resources-and-implementation). Measure both meter qubits in the computational basis and release them. If their two-bit record selects the incoming flag's sign, update the retained site index. Every outcome supplies a valid accumulator.

@@ -107,7 +107,7 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 
 **Prerequisites.** [M05](#m05-a-single-quantum-flag).
 
-**Conceptual connection.** The effects describe measured outcome probabilities. The branch operators also describe which coherence is available for a later decision.
+**Conceptual connection.** The effects describe measured outcome probabilities. The branch operators also describe which coherence is available for a later decision. The [erasure flag example](../science/erasure-flag-memory.md#work-through-the-sector-measurement) uses a measured sector label and a retained coherent state.
 
 **Canonical sources.** [Streaming decoder](../science/streaming-decoder.md) · [Watrous, §§2.2.2 and 2.3.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf).
 
@@ -373,6 +373,6 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 
 **Prerequisites.** [M19](#m19-match-the-full-record-optimum), [M23](#m23-four-flags-give-a-strict-memory-advantage), [M24](#m24-when-balanced-priors-remove-the-gap), [M25](#m25-compare-reliability-rates-under-local-readout), [M27](#m27-add-operating-errors-to-the-benchmark), [M29](#m29-preserve-the-conditional-ensemble).
 
-**Conceptual connection.** Identify whether a new proposal changes the input flag states, the timing, the desired logical decision or the charged implementation resources. These changes can move the proposal outside the scope of the demonstrated memory advantage.
+**Conceptual connection.** Identify whether a new proposal changes the input flag states, the timing, the desired logical decision or the charged implementation resources. The [erasure flag example](../science/erasure-flag-memory.md#compare-the-two-decoding-interfaces) fixes the minimum transmitted flag dimension and asks for exact recovery, then derives a separate cost for memory across the same kind of delay.
 
 **Canonical sources.** [Model](../science/model.md) · [Streaming decoder](../science/streaming-decoder.md) · [Early readout comparison](../science/early-readout.md) · [Noise analysis](../science/noise.md) · [Linear syndromes](../science/linear-syndromes.md).
