@@ -2,6 +2,8 @@
 
 The ideal streaming decoder preserves the discrimination problem conditional on each repetition-code syndrome. Two concrete deviations admit separate bounds. A phase flip after compression corrupts the final readout. Phase flips between ideal fusion steps can also propagate, but a fusion can discard the old sign and replace it with the sign of a fresh flag.
 
+The [mixed incoming-flag analysis](mixed-flags.md) keeps the same cut and applies independent phase noise to every site before fusion. It compares against the optimum which waits with all of those noisy flags.
+
 ## Final storage dephasing
 
 Write $`a,b`$ for the unnormalized probabilities of the two strings compatible with a syndrome. After correcting the syndrome-dependent sign convention, the stored states are

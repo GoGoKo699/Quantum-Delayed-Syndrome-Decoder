@@ -40,3 +40,5 @@ R_{\mathrm{wait}}=\frac12\sum_s
 ```
 
 A syndrome of zero probability contributes zero. The [streaming decoder](streaming-decoder.md) preserves the overlap and the prior in each syndrome branch. [Early readout](early-readout.md) tests whether a measurement with purely classical output can attain this expression. [Noise and timing](noise.md) track which gains survive imperfections in the flag path. [Linear syndromes](linear-syndromes.md) treat more than two compatible error strings.
+
+The [mixed incoming flags](mixed-flags.md) result replaces each pure flag by its independently phase-mixed density operator in a fixed three-site experiment. It uses the same syndrome, the same correction loss and the weighted Holevo–Helstrom trace norm for the mixed benchmark.

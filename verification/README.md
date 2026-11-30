@@ -20,4 +20,22 @@ The four-flag benchmark uses independent bit-flip probability $`p=1/4`$ and sing
 
 The zero-memory policy in the table fuses the flags and measures the final qubit in the $`X`$ basis before the syndrome arrives. Its error is an upper bound on the optimum with zero retained qubits. The script computes the cross-Gram norm independently from the flag amplitudes. It also checks the rational inequalities that certify the [early-readout lower bound](../science/early-readout.md) and the [phase-noise threshold](../science/noise.md).
 
+## Mixed incoming flags
+
+The same command also checks the [three-site model](../science/mixed-flags.md) with independent site phase flips. To check this result on its own, run:
+
+```sh
+python verification/check_mixed_flags.py
+```
+
+The script constructs all four prior-weighted Holevo–Helstrom differences at phase-flip probability 1/8 and the four rational matrices controlling the positive-projector limit at zero noise. The signed spectral matrices are proposed by integer matrices. All certificates use exact integer arithmetic, including fraction-free Sylvester tests. The finite example gives a strict two-qubit excess-risk bound of 0.000013. The limit certificates imply a lower bound of 0.00025 times the phase-flip probability for sufficiently weak noise.
+
+Let the symmetric sign proposal be `S` and let `H` be the target difference or limiting matrix. The checks establish `(HS+SH)/2 > J I`, an involution defect with Frobenius norm below 0.000001, and a commutator defect with Frobenius norm below 0.00000001. On an eigenvector of `H`, the first bound and the norm bound on `S` give eigenvalue magnitude at least `J/sqrt(1.000001)`. Thus the magnitude exceeds 0.000499 in the finite case and 0.00999 in the limiting case.
+
+Across the positive and negative subspaces of `H`, the `S` off-diagonal entries are bounded by dividing the commutator entries by eigenvalue differences. The off-diagonal Frobenius norm is below 0.0000101 using the smaller certified spectral gap. The two diagonal blocks of `S` are respectively positive and negative definite. For the positive block, the positive Jordan product gives this by the integral solution of the Lyapunov equation. Apply the same argument to the negatives of both matrices on the negative block. The diagonal part's involution defect is bounded by the checked defect plus the square of the off-diagonal norm. This places each diagonal block within 0.000001001 in combined Frobenius norm of its respective signed identity block. The full signed error is below 0.00002. Projecting to `(I+S)/2` and stacking four commutators changes the gain by less than 0.00004.
+
+The rounded gain is bounded by checking the commutator Gram matrix after lifting the scalar direction with a positive rank-one term. The two rounded gains exceed 0.232 and 0.245, so the true gains exceed 0.2319 and 0.2449. The science page proves the risk inequality and its transfer to actual small phase-flip probability.
+
+## Exact erasure flag memory
+
 For [exact erasure flag memory](../science/erasure-flag-memory.md), run the conflict-graph and storage checks in [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression/blob/99df72e22d13be64c1d2358aca07d4ef742970f6/verification/README.md).

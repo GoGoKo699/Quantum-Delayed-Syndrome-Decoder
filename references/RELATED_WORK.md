@@ -1,6 +1,6 @@
 # Related work
 
-The decoder concerns classical Pauli bit flips accompanied by pure, partly informative quantum flags. The side information is an exact delayed syndrome. The cost of interest is coherent width across that cut, with classical storage and postprocessing available.
+The decoder concerns classical Pauli bit flips accompanied by calibrated, partly informative quantum flags. The side information is an exact delayed syndrome. The cost of interest is coherent width across that cut, with classical storage and postprocessing available.
 
 ## Discrimination with later information
 
@@ -21,6 +21,12 @@ Koashi and Imoto characterize operations that preserve a family of states. In [t
 Flagged weight optimization uses already classical flag values to improve decoder likelihoods. Soft-information repetition-code experiments also use analog measurement records as classical input. These applications motivate asking whether any information is lost when a flag is first converted to a classical value. The present model isolates that readout question with pure state flags and a delayed, otherwise perfect syndrome. [Takada and Fujii, PRX Quantum 5, 030352 (2024)](https://doi.org/10.1103/PRXQuantum.5.030352) · [Hanisch, Hetényi and Wootton, APS Open Sci. 1, 000019 (2026)](https://doi.org/10.1103/y9fh-4x6n)
 
 Savadatti and coauthors certify finite minimum-error advantages from retaining coherence between QEC readout rounds for a specified ensemble of pulses. Their strict receiver counts the entire persistent register and compares the recovery-decision risk with separate adaptive readout. [Savadatti et al., arXiv:2611.25216 (2026)](https://arxiv.org/abs/2611.25216)
+
+## Mixed flags before the syndrome
+
+Ballester, Wehner and Winter give the largest-simple-block rule for exact recovery of late-labelled orthogonal classes in Sec. V. For an invertible weighted Holevo–Helstrom difference, its positive and negative spectral subspaces supply those classes. Bluhm, Rauber and Wolf give a measurement-algebra compression criterion and a qualitative stability threshold for preservation of observable statistics on all input states, with arbitrary classical storage. [Ballester, Wehner and Winter, Sec. V and Eq. (15)](https://arxiv.org/abs/quant-ph/0608014) · [Bluhm, Rauber and Wolf, Ann. Henri Poincaré 19, 1891–1937 (2018), Thms. 5.1 and 6.1](https://arxiv.org/abs/1708.04898v4)
+
+Brandsen, Mandal and Pfister give a three-flag mixed-state example where a paired belief-propagation measurement loses against the full Helstrom measurement. Their Lemma 13 concerns a prescribed tree measurement. In the [mixed-flag result](../science/mixed-flags.md), the receiver may use any joint early instrument and obtains the exact repetition syndrome only after the memory cut. For a fixed prior and independent phase mixing, the result shows a discontinuous exact memory cost and an explicit linear-in-noise risk gap for smaller memory. [Brandsen, Mandal and Pfister, Sec. V and Lemma 13](https://arxiv.org/abs/2207.04984)
 
 ## Exact recovery with monitor-designed flags
 
