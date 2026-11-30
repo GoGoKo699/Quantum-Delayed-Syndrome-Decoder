@@ -34,7 +34,7 @@ For each syndrome $`s`$, choose one compatible word $`r_s`$ and let $`\bar r_s`$
 R_{\mathrm{wait}}=\frac12\sum_s(a_s+b_s-\lVert D_s\rVert_1).
 ```
 
-For invertible $`D_s`$, let $`P_s=\mathbf{1}_{D_s>0}`$ and $`Q_s=I-P_s`$. Put $`\delta=\min_s\sigma_{\min}(D_s)`$. If an early branch is refined to a single Kraus matrix $`K`$, let $`A=K^\dagger K`$ and $`t=\operatorname{Tr}A`$. Let $`M`$ be the late effect for choosing $`r_s`$ in this branch. The logical error excess contributed by this branch and syndrome is at least $`\delta e_s`$, where
+For invertible $`D_s`$, let $`P_s=\mathbf{1}_{D_s>0}`$ and $`Q_s=I-P_s`$. Put $`\delta=\min_s\sigma_{\min}(D_s)`$. If an early branch is refined to a single Kraus matrix $`K`$, let $`A=K^\dagger K`$ and $`t=\mathrm{Tr}A`$. Let $`M`$ be the late effect for choosing $`r_s`$ in this branch. The logical error excess contributed by this branch and syndrome is at least $`\delta e_s`$, where
 
 ```math
 e_s=\lVert\sqrt{I-M}KP_s\rVert_F^2+\lVert\sqrt M KQ_s\rVert_F^2.
@@ -56,7 +56,7 @@ Define the commutator gain $`\kappa`$ as the least singular value of $`X\mapsto(
 \ge\kappa^2t^2(1/d-1/D),
 ```
 
-because $`\operatorname{rank}A\le d`$. Drop zero-weight branches, divide by $`2t`$, and sum branches using $`\sum_Kt=D`$. This proves the fixed-prior loss bound
+because $`\mathrm{rank}\,A\le d`$. Drop zero-weight branches, divide by $`2t`$, and sum branches using $`\sum_Kt=D`$. This proves the fixed-prior loss bound
 
 ```math
 \boxed{\ R_d-R_{\mathrm{wait}}\ge
