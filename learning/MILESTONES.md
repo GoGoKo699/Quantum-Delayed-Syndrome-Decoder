@@ -109,7 +109,7 @@ The single educational anchor is John Watrous's *The Theory of Quantum Informati
 
 **Conceptual connection.** The effects describe measured outcome probabilities. The branch operators also describe which coherence is available for a later decision. The [erasure flag example](../science/erasure-flag-memory.md#work-through-the-sector-measurement) uses a measured sector label and a retained coherent state.
 
-**Canonical sources.** [Streaming decoder](../science/streaming-decoder.md) · [Watrous, §§2.2.2 and 2.3.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf).
+**Canonical sources.** [Streaming decoder](../science/streaming-decoder.md) · [Watrous, §§2.2.2 and 2.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf).
 
 ### M09 The optimal binary readout
 
