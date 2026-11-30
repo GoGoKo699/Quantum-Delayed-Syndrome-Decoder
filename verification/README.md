@@ -19,3 +19,5 @@ The four-flag benchmark uses independent bit-flip probability $`p=1/4`$ and sing
 | Final phase-flip probability covered by the strict separation | Up to $`1.9\times 10^{-5}`$ |
 
 The zero-memory policy in the table fuses the flags and measures the final qubit in the $`X`$ basis before the syndrome arrives. Its error is an upper bound on the optimum with zero retained qubits. The script computes the cross-Gram norm independently from the flag amplitudes. It also checks the rational inequalities that certify the [early-readout lower bound](../science/early-readout.md) and the [phase-noise threshold](../science/noise.md).
+
+For [exact erasure flag memory](../science/erasure-flag-memory.md), run the conflict-graph and storage checks in [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression/blob/99df72e22d13be64c1d2358aca07d4ef742970f6/verification/README.md).

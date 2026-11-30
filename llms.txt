@@ -10,6 +10,7 @@
 - [Early collective and adaptive single-flag benchmarks](science/early-readout.md)
 - [Final storage noise and phase propagation through fusions](science/noise.md)
 - [Binary linear syndromes and dimension converse](science/linear-syndromes.md)
+- [Exact erasure recovery and persistent flag memory](science/erasure-flag-memory.md)
 - [Prior work](references/RELATED_WORK.md)
 
 ## Learning and reproduction
