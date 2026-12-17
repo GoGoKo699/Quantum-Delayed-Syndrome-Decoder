@@ -12,6 +12,7 @@
 - [Mixed incoming flags and exact memory cost](science/mixed-flags.md)
 - [Binary linear syndromes and dimension converse](science/linear-syndromes.md)
 - [Exact erasure recovery and persistent flag memory](science/erasure-flag-memory.md)
+- [Five-qubit Singleton flag memory: exact early and binary fidelity, arbitrary-recovery gap](science/five-qubit-flag-memory.md)
 - [Prior work](references/RELATED_WORK.md)
 
 ## Learning and reproduction
