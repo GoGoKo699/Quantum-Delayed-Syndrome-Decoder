@@ -1,0 +1,94 @@
+name: Hosted mathematics (validation only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hosted-math.yml'
+      - 'verification/hosted_math/**'
+permissions:
+  contents: read
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CAPTURE_REVISION: f254e818c9854621c7e3d420990bdd22d349e53a
+      CAPTURE_TREE: a115bdaf3679b18c645026890193a52bacc91f13
+      HARNESS_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the proposed validation-only harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.HARNESS_SHA }}
+          path: harness
+          persist-credentials: false
+      - name: Check out the exact previously merged scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: scientific-source
+          persist-credentials: false
+      - name: Verify scientific source binding
+        run: |
+          test "$(git -C scientific-source rev-parse HEAD)" = "$CAPTURE_REVISION"
+          test "$(git -C scientific-source rev-parse 'HEAD^{tree}')" = "$CAPTURE_TREE"
+          test "$(git -C harness rev-parse HEAD)" = "$HARNESS_SHA"
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install the pinned capture runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          chromium_path=$(node -e 'console.log(require("playwright").chromium.executablePath())')
+          if ldd "$chromium_path" | grep -q 'not found'; then
+            node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install-deps chromium
+          fi
+      - name: Run representative actual-host probes and full two-width capture
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          helper="$GITHUB_WORKSPACE/harness/verification/hosted_math"
+          root="$GITHUB_WORKSPACE/scientific-source"
+          evidence="$RUNNER_TEMP/hosted-math"
+          mkdir -p "$evidence"
+          status=0
+          for item in 'README.md|readme' 'science/five-qubit-flag-memory.md|scientific-proof'; do
+            page="${item%|*}"
+            name="${item#*|}"
+            set +e
+            node "$helper/probe_hosted_math.cjs" --root "$root" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page "$page" --output "$evidence/probe-$name"
+            rc=$?
+            set -e
+            if [ "$rc" != 0 ]; then
+              status=1
+              test -f "$evidence/probe-$name/probe-report.json" || exit "$rc"
+              category=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["failure_category"])' "$evidence/probe-$name/probe-report.json")
+              case "$category" in
+                policy_denied|access_required|capability_unavailable|transport_failure) exit "$rc";;
+                verification_failure) :;;
+                *) exit "$rc";;
+              esac
+            fi
+          done
+          set +e
+          node "$helper/capture_hosted_math.cjs" --root "$root" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$evidence/full"
+          rc=$?
+          set -e
+          if [ "$rc" != 0 ]; then status=1; fi
+          if [ -f "$evidence/full/hosted-report.json" ]; then
+            python3 -c 'import hashlib,json,sys; p=sys.argv[1]; b=open(p,"rb").read(); d=json.loads(b); print("report sha256",hashlib.sha256(b).hexdigest()); print(json.dumps({k:d.get(k) for k in ("status","repository","revision","tree","required_pages","failures","viewports")},indent=2))' "$evidence/full/hosted-report.json"
+          fi
+          exit "$status"
+      - name: Retain actual captures and comparison reports, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}
+          path: ${{ runner.temp }}/hosted-math
+          if-no-files-found: error
+          retention-days: 14
