@@ -39,3 +39,7 @@ The rounded gain is bounded by checking the commutator Gram matrix after lifting
 ## Exact erasure flag memory
 
 For [exact erasure flag memory](../science/erasure-flag-memory.md), run the conflict-graph and storage checks in [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression/blob/99df72e22d13be64c1d2358aca07d4ef742970f6/verification/README.md).
+
+## Five-qubit sister benchmark
+
+For the fixed Singleton-saturating five-qubit code, run the [shared five-qubit verification](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost/blob/main/verification/README.md). That suite checks the location–Pauli counts, the exact early and binary scores, and the optimum for the specified flag ensemble. Numerical optimization of all ten flag states is supporting evidence, not a certificate for the unrestricted global optimum. These tests concern a distinct finite-fidelity instance and do not replace this project's existing verification.
