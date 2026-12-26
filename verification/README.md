@@ -36,10 +36,27 @@ Across the positive and negative subspaces of `H`, the `S` off-diagonal entries 
 
 The rounded gain is bounded by checking the commutator Gram matrix after lifting the scalar direction with a positive rank-one term. The two rounded gains exceed 0.232 and 0.245, so the true gains exceed 0.2319 and 0.2449. The science page proves the risk inequality and its transfer to actual small phase-flip probability.
 
+## Odd block lengths
+
+The main command includes the [odd-block checks](verify_odd_block_memory.py). To run them separately, use
+
+```sh
+python verification/verify_odd_block_memory.py
+```
+
+| Length | Distinct sign patterns | Single-flip links between nonconstant words |
+|---:|---:|---:|
+| 3 | 8 | 6 |
+| 5 | 32 | 70 |
+| 7 | 128 | 434 |
+| 9 | 512 | 2286 |
+
+The program enumerates the truth tables and checks that each interior link admits two distinct test sums. Each constant word needs a different calculation. Starting from the site density matrices in the $`X`$ basis, it computes both paths across a two-site flip and checks the second-order commutator against the factored expression in the [proof](../science/odd-block-memory.md#second-order-links-to-the-constant-words). The rational test pairs $`(p,\eta)`$ are $`(2/5,1/8)`$, $`(1/4,1/50)`$ and $`(3/7,1/4)`$. The finite checks do not certify arbitrary lengths, analytic continuation or the product decision argument. These follow from the written proof.
+
 ## Exact erasure flag memory
 
 For [exact erasure flag memory](../science/erasure-flag-memory.md), run the conflict-graph and storage checks in [Quantum-Erasure-Flag-Compression](https://github.com/GoGoKo699/Quantum-Erasure-Flag-Compression/blob/99df72e22d13be64c1d2358aca07d4ef742970f6/verification/README.md).
 
 ## Five-qubit sister benchmark
 
-For the fixed Singleton-saturating five-qubit code, run the [shared five-qubit verification](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost/blob/main/verification/README.md). That suite checks the location–Pauli counts, the exact early and binary scores, and the optimum for the specified flag ensemble. Numerical optimization of all ten flag states is supporting evidence, not a certificate for the unrestricted global optimum. These tests concern a distinct finite-fidelity instance and do not replace this project's existing verification.
+The [five-qubit verification](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost/blob/293d65ead4b008cd0e4095d8fcb8ce84060b75e5/verification/README.md) checks the location–Pauli counts and the early and late scores. The [unrestricted certificate](https://github.com/GoGoKo699/Quantum-Singleton-Metadata-Cost/blob/293d65ead4b008cd0e4095d8fcb8ce84060b75e5/verification/certify_decagon_optimum.py) covers the finite inequalities in the optimization over all ten states and joint recovery. These checks belong to the separate monitor-designed example.

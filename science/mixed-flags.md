@@ -2,6 +2,8 @@
 
 A single qubit suffices to preserve the ideal delayed-syndrome decision on pure repetition-code flags. For a concrete three-site code, arbitrarily weak independent phase flips on the *incoming* flags change the exact memory cost to three qubits. Keeping one or two qubits still loses only an amount proportional to the phase-flip probability. This concerns noise before compression. The [storage-noise result](noise.md) concerns noise after or between fusion steps.
 
+The [odd-block memory law](odd-block-memory.md) extends the exact obstruction to every odd length for a common set of parameters. The finite certificate below additionally supplies an explicit risk penalty at a specified rational overlap.
+
 ## Model and result
 
 Take three independent physical bit flips of probability $`p=2/5`$. The known flag for bit $`b`$ starts in $`|f_b\rangle=(2|0\rangle+(-1)^b|1\rangle)/\sqrt5`$. Each flag independently undergoes a Pauli $`Z`$ with probability $`\eta`$ before reaching the decoder. Given the physical error word $`x`$, its flag state is the product of the corresponding matrices
@@ -84,7 +86,7 @@ V_s(\eta)^\dagger D_s(\eta) V_s(\eta)
 =\eta\big(N_sD_s'(0)N_s\big)|_{\mathrm{ran}(N_s)}+O(\eta^2).
 ```
 
-The gapped nonzero spectrum of $`E_s`$ retains its sign. The small cluster's positive projector limits to the positive projector of the compressed derivative, since that derivative is invertible on the kernel. Hence the whole sign projector limits to $`\mathbf{1}_{B_s>0}`$. Continuity gives $`\delta(\eta)>0.009\eta`$ and $`\kappa(\eta)>0.24`$ for all sufficiently small positive $`\eta`$. The loss bound is then positive for every $`d<8`$ and exceeds $`2.5\times10^{-4}\eta`$ for $`d\le4`$.
+The gapped nonzero spectrum of $`E_s`$ retains its sign. The small cluster's positive projector limits to the positive projector of the compressed derivative, since that derivative is invertible on the kernel. Hence the whole sign projector limits to $`\mathbf{1}_{B_s>0}`$. Continuity gives $`\delta(\eta)>0.009\eta`$ and $`\kappa(\eta)>0.24`$ for all sufficiently small positive $`\eta`$. The loss bound is then positive for every $`d\lt 8`$ and exceeds $`2.5\times10^{-4}\eta`$ for $`d\le4`$.
 
 For reproducibility, the verifier builds each matrix from the four complementary pairs with first representative bit zero. Differentiating the product of the three independent flag states gives a sum over one toggled flag at a time. For the kernel projection, the two unnormalized pure product vectors have squared norms $`125`$ and inner product $`27`$, so their rational Gram matrix has determinant $`125^2-27^2`$.
 

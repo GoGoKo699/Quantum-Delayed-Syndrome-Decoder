@@ -5,6 +5,7 @@ from itertools import product
 from math import atan2, cos, fsum, hypot, isclose, prod, sin, sqrt
 
 from check_mixed_flags import main as check_mixed_flags
+from verify_odd_block_memory import main as check_odd_block_memory
 
 EVEN = (0, 3)
 ODD = (1, 2)
@@ -362,6 +363,7 @@ def main():
     print(f"Four-flag error of a feasible early policy: {feasible_early:.12f}")
     check_phase_noise(certificate)
     check_mixed_flags()
+    check_odd_block_memory()
     print("All verification checks passed.")
 
 

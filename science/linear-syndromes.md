@@ -11,6 +11,8 @@ The unknown error string is $`x\in\mathbb F_2^n`$. The receiver consumes the fla
 
 There is a single early instrument, independent of the syndrome and the error prior, that retains at most $`k`$ qubits plus a classical record. After $`s`$ is supplied, the receiver attains the full-record optimum for every prior and every decision loss defined on the error strings in that syndrome class. If the same instrument must preserve optimal exact-label decisions for every prior, $`k`$ qubits are necessary as soon as the target label takes at least two different values in one syndrome class. This lower bound applies to arbitrary joint early operations. For full error identification, priors supported on pairs already certify it.
 
+For [independent repetition blocks with incoming phase noise](odd-block-memory.md#several-logical-corrections-at-a-fixed-prior), a single product prior can already force full quantum dimension when the entire correction tuple must be right. That model changes the flag purity assumption above.
+
 ## Track the characters of the kernel
 
 Choose an $`n\times k`$ binary matrix $`G`$ whose columns form a basis of $`C`$. The $`i`$th row, written as a column, is $`h_i\in\mathbb F_2^k`$. Let $`V_i=\mathrm{span}(h_1,\ldots,h_i)`$ and $`k_i=\dim V_i`$, with $`V_0=\{0\}`$.
